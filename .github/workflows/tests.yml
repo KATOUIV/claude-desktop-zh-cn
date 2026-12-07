@@ -40,10 +40,14 @@ jobs:
           ./tests/Test-AsarFrontend.ps1
           ./tests/Test-AsarIntegrity.ps1
           ./tests/Test-AsarFrontendWorkflow.ps1
+          ./tests/Test-DirectAsarFastPath.ps1
           ./tests/Test-DesktopShell.ps1
           ./tests/Test-WriteAccess.ps1
           ./tests/Test-ProcessStop.ps1
           ./tests/Test-AsarReplace.ps1
+          ./tests/Test-BackupRestoreAtomic.ps1
+          ./tests/Test-ProcessStopRace.ps1
+          ./tests/Test-AppxRestartTarget.ps1
           ./tests/Test-CoworkPatch.ps1
       - name: PowerShell 7 跨平台测试
         if: runner.os == 'Linux'
@@ -57,6 +61,7 @@ jobs:
           ./tests/Test-WriteAccess.ps1
           ./tests/Test-ProcessStop.ps1
           ./tests/Test-AsarReplace.ps1
+          ./tests/Test-AppxRestartTarget.ps1
           ./tests/Test-CoworkPatch.ps1
       - name: 差异空白检查
         run: git diff --check HEAD^ HEAD
